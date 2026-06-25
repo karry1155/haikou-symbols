@@ -189,8 +189,6 @@ let loadProgress = 0;
 let playbackToken = 0;
 let isChapterMenuOpen = false;
 let hasPrimedVideo = false;
-let pendingStepDelta = 0;
-let pendingAbsoluteNavigation = null;
 
 document.documentElement.style.setProperty("--stop-count", String(STOP_FRAMES.length - 1));
 if (counterTotal) counterTotal.textContent = String(STOP_FRAMES.length - 1).padStart(2, "0");
@@ -429,7 +427,7 @@ async function showSlide(stopIndex) {
 }
 
 async function goToStop(nextStop, { jump = false, force = false } = {}) {
-  if (nextStop < 0 || nextStop >= STOP_FRAMES.length) return;
+  if (isTransitioning || nextStop < 0 || nextStop >= STOP_FRAMES.length) return;
   if (nextStop === currentStop && !force) return;
 
   isTransitioning = true;
@@ -452,46 +450,6 @@ async function goToStop(nextStop, { jump = false, force = false } = {}) {
 
   isTransitioning = false;
   document.body.classList.remove("is-switching");
-
-  flushPendingNavigation();
-}
-
-function requestStop(nextStop, options = {}) {
-  if (isTransitioning) {
-    pendingAbsoluteNavigation = { nextStop, options };
-    pendingStepDelta = 0;
-    return;
-  }
-  goToStop(nextStop, options);
-}
-
-function requestStep(direction, options = {}) {
-  if (isTransitioning) {
-    pendingStepDelta = Math.max(-STOP_FRAMES.length, Math.min(STOP_FRAMES.length, pendingStepDelta + direction));
-    return;
-  }
-  goToStop(currentStop + direction, options);
-}
-
-function flushPendingNavigation() {
-  if (isTransitioning) return;
-
-  if (pendingAbsoluteNavigation) {
-    const pending = pendingAbsoluteNavigation;
-    pendingAbsoluteNavigation = null;
-    requestStop(pending.nextStop, pending.options);
-    return;
-  }
-
-  if (pendingStepDelta === 0) return;
-  const direction = Math.sign(pendingStepDelta);
-  const nextStop = currentStop + direction;
-  if (nextStop < 0 || nextStop >= STOP_FRAMES.length) {
-    pendingStepDelta = 0;
-    return;
-  }
-  pendingStepDelta -= direction;
-  requestStep(direction, direction < 0 ? { jump: true } : {});
 }
 
 async function playIntroFromLogo(event) {
@@ -583,7 +541,7 @@ function toggleChapterMenu() {
 function jumpToMenuStep(step) {
   closeChapterMenu();
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
-  requestStop(step, { jump: true, force: true });
+  goToStop(step, { jump: true, force: true });
 }
 
 function atHeroTop() {
@@ -600,9 +558,9 @@ function onWheel(event) {
   event.preventDefault();
 
   if (movingDown) {
-    requestStep(1);
+    goToStop(currentStop + 1);
   } else {
-    requestStep(-1, { jump: true });
+    goToStop(currentStop - 1, { jump: true });
   }
 }
 
@@ -610,11 +568,11 @@ function onKeyDown(event) {
   if (!atHeroTop()) return;
   if (["ArrowDown", "PageDown", " "].includes(event.key)) {
     event.preventDefault();
-    requestStep(1);
+    goToStop(currentStop + 1);
   }
   if (["ArrowUp", "PageUp"].includes(event.key)) {
     event.preventDefault();
-    requestStep(-1, { jump: true });
+    goToStop(currentStop - 1, { jump: true });
   }
 }
 
@@ -643,7 +601,7 @@ function onTouchMove(event) {
 
   if (touchHandled || Math.abs(distance) < 42) return;
   touchHandled = true;
-  requestStep(distance > 0 ? 1 : -1, { jump: distance < 0 });
+  goToStop(currentStop + (distance > 0 ? 1 : -1), { jump: distance < 0 });
 }
 
 function onTouchEnd() {
@@ -714,7 +672,7 @@ video.addEventListener("error", showVideoFallback);
 preloadMeter?.addEventListener("click", testVideoPreload);
 
 stepButtons.forEach((button) => {
-  button.addEventListener("click", () => requestStop(Number(button.dataset.step), { jump: true, force: true }));
+  button.addEventListener("click", () => goToStop(Number(button.dataset.step), { jump: true, force: true }));
 });
 
 homeLink?.addEventListener("click", playIntroFromLogo);
