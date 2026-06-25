@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Northline 以滚动叙事呈现全球物流基础设施。"
+    />
+    <title>Northline — Moving what matters</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header">
+        <a class="brand" href="#intro" aria-label="Northline 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span>NORTHLINE</span>
+        </a>
+        <div class="header-meta">
+          <span class="live-dot"></span>
+          <span>GLOBAL NETWORK / 24H</span>
+        </div>
+        <button class="menu-button" type="button" aria-label="打开导航">
+          <span></span><span></span>
+        </button>
+      </header>
+
+      <div class="scene-shell" aria-hidden="true">
+        <canvas id="scene"></canvas>
+        <div class="scene-vignette"></div>
+        <div class="grid-overlay"></div>
+      </div>
+
+      <aside class="chapter-rail" aria-label="章节导航">
+        <span class="rail-label">JOURNEY</span>
+        <div class="rail-track">
+          <span class="rail-progress"></span>
+        </div>
+        <div class="rail-items">
+          <a href="#intro" data-index="0" class="active"><b>01</b><span>Origin</span></a>
+          <a href="#network" data-index="1"><b>02</b><span>Network</span></a>
+          <a href="#port" data-index="2"><b>03</b><span>Port</span></a>
+          <a href="#future" data-index="3"><b>04</b><span>Future</span></a>
+        </div>
+      </aside>
+
+      <main>
+        <section id="intro" class="story-panel is-light" data-chapter="0">
+          <div class="panel-copy">
+            <p class="eyebrow"><span>01</span> Intelligent logistics</p>
+            <h1>Every mile,<br />made visible.</h1>
+            <p class="lede">
+              从仓库到城市，我们让货物的每一次移动更清晰、更可靠，也更接近零浪费。
+            </p>
+            <a class="text-link" href="#network">
+              <span>开始旅程</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-index">01 / 04</div>
+          <div class="scroll-cue"><span></span>SCROLL TO MOVE</div>
+        </section>
+
+        <section id="network" class="story-panel is-light align-right" data-chapter="1">
+          <div class="panel-copy">
+            <p class="eyebrow"><span>02</span> Connected network</p>
+            <h2>One system.<br />No blind spots.</h2>
+            <p class="lede">
+              铁路、公路与仓储节点共享同一套实时数据，让每条路线都能主动适应变化。
+            </p>
+            <div class="metric-row">
+              <div><strong>42</strong><span>智能枢纽</span></div>
+              <div><strong>98.7%</strong><span>准时抵达</span></div>
+            </div>
+          </div>
+          <div class="panel-index">02 / 04</div>
+        </section>
+
+        <section id="port" class="story-panel is-dark" data-chapter="2">
+          <div class="panel-copy">
+            <p class="eyebrow"><span>03</span> Across boundaries</p>
+            <h2>Built to cross<br />every border.</h2>
+            <p class="lede">
+              港口自动化与多式联运协同工作，在海岸线与内陆之间建立不间断的通道。
+            </p>
+            <a class="text-link" href="#future">
+              <span>查看全球网络</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="panel-index">03 / 04</div>
+        </section>
+
+        <section id="future" class="story-panel is-dark align-right" data-chapter="3">
+          <div class="panel-copy">
+            <p class="eyebrow"><span>04</span> The next destination</p>
+            <h2>Forward is<br />a shared direction.</h2>
+            <p class="lede">
+              更少空驶、更低能耗、更紧密的城市连接。下一代物流，正在今天抵达。
+            </p>
+            <button class="cta-button" type="button">
+              <span>探索 NORTHLINE</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="panel-index">04 / 04</div>
+          <footer>
+            <span>TAIPEI · SINGAPORE · ROTTERDAM</span>
+            <span>© 2026 NORTHLINE</span>
+          </footer>
+        </section>
+      </main>
+
+      <div class="loading-screen" aria-live="polite">
+        <div class="loader-brand">NORTHLINE</div>
+        <div class="loader-track"><span></span></div>
+        <div class="loader-count">000</div>
+      </div>
+
+      <div class="webgl-error" hidden>
+        <p>此浏览器无法启动 3D 场景。</p>
+        <button type="button" onclick="location.reload()">重新加载</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

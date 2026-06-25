@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="海口城市符号动效网站，以预渲染视频和滚动章节呈现骑楼、钟楼、海口湾与椰城生活。"
+    />
+    <link rel="preload" as="video" href="/videos/haikou/haikou-symbols-15s-web.mp4" type="video/mp4" />
+    <title>海口城市符号动效网站</title>
+  </head>
+  <body>
+    <div class="loading" aria-live="polite">
+      <div class="loading__top">
+        <span>HAIKOU</span>
+        <span>LOADING STORY</span>
+      </div>
+      <div class="loading__center">
+        <strong class="loading__number">00</strong>
+        <div class="loading__track"><i></i></div>
+      </div>
+    </div>
+
+    <header class="header">
+      <a class="logo" href="#hero" aria-label="海口城市符号首页" data-reset-home>
+        <span class="logo__script">Haikou</span>
+        <span class="logo__claim">City Symbols</span>
+      </a>
+      <nav class="header__nav" aria-label="主导航">
+        <a href="#concept" data-i18n="navConcept">概念</a>
+        <a href="#symbols" data-i18n="navSymbols">符号</a>
+        <a href="#process" data-i18n="navProcess">过程</a>
+        <button type="button" class="language" aria-label="Switch language" data-lang-toggle>EN</button>
+        <button type="button" class="menu" aria-label="打开菜单" aria-controls="chapterMenu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </nav>
+      <div id="chapterMenu" class="chapter-menu" hidden>
+        <p data-i18n="chapterMenuTitle">章节导航</p>
+        <div class="chapter-menu__list">
+          <button type="button" data-menu-step="1"><span>01</span><b data-i18n="slide01Kicker">骑楼与老爸茶</b></button>
+          <button type="button" data-menu-step="2"><span>02</span><b data-i18n="slide02Kicker">钟楼</b></button>
+          <button type="button" data-menu-step="3"><span>03</span><b data-i18n="slide03Kicker">云洞图书馆</b></button>
+          <button type="button" data-menu-step="4"><span>04</span><b data-i18n="slide04Kicker">海湾桥影</b></button>
+          <button type="button" data-menu-step="5"><span>05</span><b data-i18n="slide05Kicker">港口门户</b></button>
+          <button type="button" data-menu-step="6"><span>06</span><b data-i18n="slide06Kicker">集装箱城市</b></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero" aria-label="海口城市符号滚动叙事">
+        <video
+          class="hero__video"
+          muted
+          playsinline
+          preload="auto"
+          poster="/videos/haikou/haikou-symbols-15s-poster.jpg"
+        >
+          <source src="/videos/haikou/haikou-symbols-15s-web.mp4" type="video/mp4" />
+        </video>
+        <div class="hero__shade"></div>
+        <div class="hero__grain"></div>
+
+        <div class="slides">
+          <article class="slide" data-slide="0" data-copy="right-top">
+            <div class="slide__panel">
+              <p class="kicker"><span>01</span> <b data-i18n="slide01Kicker">骑楼与老爸茶</b></p>
+              <h1 data-i18n="slide01Title">海口从骑楼的拱廊里醒来。</h1>
+              <p class="summary" data-i18n="slide01Summary">
+                南洋立面、椰树、电动车和一壶早茶，把老城的日常尺度放在第一眼。
+              </p>
+              <p class="caption" data-i18n="slide01Caption">画面重点：骑楼柱廊 / 老爸茶 / 电动车</p>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="1" data-copy="right-top">
+            <div class="slide__panel">
+              <p class="kicker"><span>02</span> <b data-i18n="slide02Kicker">钟楼</b></p>
+              <h2 data-i18n="slide02Title">老城时间，在水岸中央停住。</h2>
+              <p class="summary" data-i18n="slide02Summary">
+                电车贴近镜头后，画面切到钟楼居中停靠。文字只在主体清楚、前景不抢画的时候出现。
+              </p>
+              <p class="caption" data-i18n="slide02Caption">停靠点：钟楼居中 / 水岸栏杆 / 桥影远景</p>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="2" data-copy="left-bottom" data-tone="dark">
+            <div class="slide__panel">
+              <p class="kicker"><span>03</span> <b data-i18n="slide03Kicker">云洞图书馆</b></p>
+              <h2 data-i18n="slide03Title">白色曲面，把海风收进洞口。</h2>
+              <p class="summary" data-i18n="slide03Summary">
+                椰子树快速掠过后，云洞图书馆成为稳定主体。文字避开建筑洞口，留出完整观看空间。
+              </p>
+              <p class="caption" data-i18n="slide03Caption">停靠点：云洞主体稳定 / 前景无树干遮挡</p>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="3" data-copy="left-bottom" data-tone="dark">
+            <div class="slide__panel">
+              <p class="kicker"><span>04</span> <b data-i18n="slide04Kicker">海湾桥影</b></p>
+              <h2 data-i18n="slide04Title">帆影穿过世纪大桥的线条。</h2>
+              <p class="summary" data-i18n="slide04Summary">
+                海口湾不是背景装饰，而是城市展开的界面：桥、船、岸线共同构成开放感。
+              </p>
+              <p class="caption" data-i18n="slide04Caption">停靠点：桥索退到边缘 / 帆船完整出现</p>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="4" data-copy="left-top">
+            <div class="slide__panel">
+              <p class="kicker"><span>05</span> <b data-i18n="slide05Kicker">港口门户</b></p>
+              <h2 data-i18n="slide05Title">琼州海峡，把海口接入更远的流动。</h2>
+              <p class="summary" data-i18n="slide05Summary">
+                吊机、船只和水面提示海口的门户属性，让滨海省会不止停留在观光想象里。
+              </p>
+              <p class="caption" data-i18n="slide05Caption">停靠点：桥索通过后 / 吊机与船只清晰</p>
+            </div>
+          </article>
+
+          <article class="slide" data-slide="5" data-copy="left-top">
+            <div class="slide__panel">
+              <p class="kicker"><span>06</span> <b data-i18n="slide06Kicker">集装箱城市</b></p>
+              <h2 data-i18n="slide06Title">把海风、物流和热带色彩折叠成城市符号。</h2>
+              <p class="summary" data-i18n="slide06Summary">
+                片尾的集装箱建筑把港口记忆转化为图形语言，适合作为后续视觉系统的延展母题。
+              </p>
+              <p class="caption" data-i18n="slide06Caption">画面重点：集装箱建筑 / 椰林 / 滨海天际线</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="step-nav" aria-label="叙事章节">
+          <p>Symbols</p>
+          <div class="step-nav__track"><i></i></div>
+          <div class="step-nav__buttons">
+            <button type="button" data-step="1" aria-label="第 1 个停靠点">01</button>
+            <button type="button" data-step="2" aria-label="第 2 个停靠点">02</button>
+            <button type="button" data-step="3" aria-label="第 3 个停靠点">03</button>
+            <button type="button" data-step="4" aria-label="第 4 个停靠点">04</button>
+            <button type="button" data-step="5" aria-label="第 5 个停靠点">05</button>
+            <button type="button" data-step="6" aria-label="第 6 个停靠点">06</button>
+          </div>
+        </div>
+
+        <div class="hero__footer">
+          <span class="scroll-hint">
+            <i></i>
+            <button class="preload-meter" type="button" aria-label="Test video preload" title="Test video preload">
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <circle class="preload-meter__track" cx="18" cy="18" r="15.5"></circle>
+                <circle class="preload-meter__value" cx="18" cy="18" r="15.5"></circle>
+              </svg>
+              <span class="preload-meter__dot" aria-hidden="true"></span>
+            </button>
+            <span data-i18n="scrollHint">Scroll to explore</span>
+          </span>
+          <span class="chapter-name">开场</span>
+          <span class="counter"><b>00</b> / <span class="total">06</span></span>
+        </div>
+
+        <div class="video-fallback" hidden>
+          <p data-i18n="videoError">视频加载失败。</p>
+          <button type="button" onclick="location.reload()" data-i18n="reload">重新加载</button>
+        </div>
+      </section>
+
+      <section id="concept" class="statement">
+        <p class="section-label" data-i18n="conceptLabel">Project Intro</p>
+        <h2 data-i18n="conceptTitle">把海口的城市符号变成一次可滚动的影像叙事。</h2>
+        <div class="statement__meta">
+          <p data-i18n="conceptBody">
+            海口城市符号动效网站是一个滚动叙事网页。项目以逐帧/预渲染视频作为主视觉，在滚动过程中分段呈现海口的地标、生活方式与城市气质。它不是传统城市介绍页，而是一次把城市符号转译为动态观看体验的设计实验。
+          </p>
+          <span>Haikou scroll story / 2026</span>
+        </div>
+      </section>
+
+      <section id="symbols" class="services">
+        <div class="services__header">
+          <p class="section-label" data-i18n="symbolsLabel">Symbol Overview</p>
+          <h2 data-i18n="symbolsTitle">这些符号不是景点清单，而是海口的城市性格。</h2>
+          <p class="section-intro" data-i18n="symbolsIntro">
+            调研中最稳定的线索，是海口同时拥有侨乡老城、滨海公共空间、热带日常和港口流动性。网页中的符号由这些线索组合而成，让观看者从街巷生活逐步进入海湾、港口和城市天际线。
+          </p>
+        </div>
+        <div class="symbol-grid">
+          <article>
+            <div class="symbol-card__media">
+              <img src="/images/symbols/qilou-arcade.png" alt="骑楼符号切图" />
+              <img src="/images/symbols/clock-tower.png" alt="钟楼符号切图" />
+            </div>
+            <span>01</span>
+            <h3 data-i18n="symbolOldCityTitle">骑楼与钟楼</h3>
+            <p data-i18n="symbolOldCityBody">骑楼老街和钟楼连接海口的侨乡历史、南洋建筑和老城水岸，是项目中“城市记忆”的起点。</p>
+          </article>
+          <article>
+            <div class="symbol-card__media">
+              <img src="/images/symbols/laoba-tea.png" alt="老爸茶符号切图" />
+              <img src="/images/symbols/e-scooter.png" alt="电动车符号切图" />
+              <img src="/images/symbols/coconut-palm.png" alt="椰林符号切图" />
+            </div>
+            <span>02</span>
+            <h3 data-i18n="symbolDailyTitle">老爸茶与日常通勤</h3>
+            <p data-i18n="symbolDailyBody">老爸茶、电动车、椰树和街市小吃让海口不只停留在地标层面，也呈现出慢节奏、湿热而真实的生活肌理。</p>
+          </article>
+          <article>
+            <div class="symbol-card__media">
+              <img src="/images/symbols/century-bridge.png" alt="世纪大桥符号切图" />
+              <img src="/images/symbols/yundong-library.png" alt="云洞图书馆符号切图" />
+              <img src="/images/symbols/sailboat.png" alt="帆船符号切图" />
+            </div>
+            <span>03</span>
+            <h3 data-i18n="symbolBayTitle">海湾公共空间</h3>
+            <p data-i18n="symbolBayBody">世纪大桥、海口湾、云洞图书馆和帆船共同指向现代滨海公共空间，形成老城之外更开阔的城市界面。</p>
+          </article>
+          <article>
+            <div class="symbol-card__media">
+              <img src="/images/symbols/ferry.png" alt="轮渡符号切图" />
+              <img src="/images/symbols/port-crane.png" alt="港口吊机符号切图" />
+              <img src="/images/symbols/container-building.png" alt="集装箱建筑符号切图" />
+            </div>
+            <span>04</span>
+            <h3 data-i18n="symbolPortTitle">港口与流动性</h3>
+            <p data-i18n="symbolPortBody">轮渡、吊机和集装箱延展了海口作为琼州海峡门户的身份，也让片尾的图形语言具有继续生长的可能。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="process" class="process">
+        <div class="services__header">
+          <p class="section-label" data-i18n="processLabel">Process</p>
+          <h2 data-i18n="processTitle">从符号调研到视频生成，再到滚动网页实现。</h2>
+          <p class="section-intro" data-i18n="processIntro">
+            这个项目的重点不只是最终页面，而是把城市信息转译成可观看、可停顿、可继续扩展的动态系统。
+          </p>
+        </div>
+        <figure class="reference-board">
+          <img src="/images/reference/haikou-symbol-system-reference.png" alt="海口城市符号系统参考图" />
+          <figcaption data-i18n="referenceCaption">符号与运镜参考：从独立城市符号到连续镜头节奏。</figcaption>
+        </figure>
+        <div class="service-list process-list">
+          <article><span>01</span><h3 data-i18n="process01Title">符号提取</h3><p data-i18n="process01Body">基于调研材料筛选骑楼、钟楼、老爸茶、云洞图书馆、海口湾、港口等高识别度符号，并统一为玩具感、低饱和的视觉语言。</p></article>
+          <article><span>02</span><h3 data-i18n="process02Title">生成连续视频</h3><p data-i18n="process02Body">将符号组织成 15 秒左右的预渲染视频，利用前景掠过、主体停顿和镜头切换形成滚动叙事的节奏。</p></article>
+          <article><span>03</span><h3 data-i18n="process03Title">网页叙事实现</h3><p data-i18n="process03Body">页面把视频拆成 6 个关键停顿帧，文字只在画面主体清晰时逐行出现，并在过场动画中从下到上渐隐退出。</p></article>
+        </div>
+      </section>
+
+      <section id="extensions" class="extensions">
+        <div class="services__header">
+          <p class="section-label" data-i18n="extensionsLabel">Extensions</p>
+          <h2 data-i18n="extensionsTitle">这个系统可以继续长出不同版本的海口。</h2>
+        </div>
+        <div class="extension-grid">
+          <article><h3 data-i18n="extension01Title">节庆版</h3><p data-i18n="extension01Body">面向春节、端午、消博会和城市活动，替换节日物件、色彩和场景节奏。</p></article>
+          <article><h3 data-i18n="extension02Title">夜景版</h3><p data-i18n="extension02Body">展开骑楼夜市、海湾灯光、世纪大桥夜景和港口灯火，形成更强的夜间城市气质。</p></article>
+          <article><h3 data-i18n="extension03Title">文化版</h3><p data-i18n="extension03Body">加入五公祠、火山地貌、博物馆、非遗和地方饮食，让符号系统更接近文化传播。</p></article>
+          <article><h3 data-i18n="extension04Title">多语言版</h3><p data-i18n="extension04Body">保留本地词汇的同时提供英文解释，适合旅游传播、展览导览和城市形象展示。</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="siteFooter">© 2026 Haikou City Symbols. All rights reserved.</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
