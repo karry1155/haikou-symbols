@@ -231,6 +231,7 @@ body.is-menu-open .header {
   min-height: 650px;
   overflow: hidden;
   background: #dfe8e2;
+  overscroll-behavior: contain;
 }
 
 .hero__video,

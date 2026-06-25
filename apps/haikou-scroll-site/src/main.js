@@ -182,9 +182,15 @@ let currentStop = 0;
 let activeSlide = null;
 let isTransitioning = false;
 let touchStartY = 0;
+let touchLastY = 0;
+let touchHandled = false;
+let isTouchingHero = false;
 let loadProgress = 0;
 let playbackToken = 0;
 let isChapterMenuOpen = false;
+let hasPrimedVideo = false;
+let pendingStepDelta = 0;
+let pendingAbsoluteNavigation = null;
 
 document.documentElement.style.setProperty("--stop-count", String(STOP_FRAMES.length - 1));
 if (counterTotal) counterTotal.textContent = String(STOP_FRAMES.length - 1).padStart(2, "0");
@@ -236,10 +242,75 @@ function setVideoFrame(frame) {
   document.body.dataset.frame = String(frame);
 }
 
-async function seekToFrame(frame) {
-  if (video.readyState < 1) {
-    await new Promise((resolve) => video.addEventListener("loadedmetadata", resolve, { once: true }));
+function waitForVideoMetadata() {
+  if (video.readyState >= 1) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const finish = () => {
+      cleanup();
+      resolve();
+    };
+    const fail = () => {
+      cleanup();
+      reject(new Error("Video metadata failed to load"));
+    };
+    const cleanup = () => {
+      video.removeEventListener("loadedmetadata", finish);
+      video.removeEventListener("error", fail);
+    };
+
+    video.addEventListener("loadedmetadata", finish, { once: true });
+    video.addEventListener("error", fail, { once: true });
+  });
+}
+
+function waitForVideoReady() {
+  if (video.readyState >= 2) return Promise.resolve();
+  return new Promise((resolve) => {
+    const finish = () => {
+      cleanup();
+      resolve();
+    };
+    const cleanup = () => {
+      video.removeEventListener("loadeddata", finish);
+      video.removeEventListener("canplay", finish);
+      video.removeEventListener("seeked", finish);
+    };
+
+    video.addEventListener("loadeddata", finish, { once: true });
+    video.addEventListener("canplay", finish, { once: true });
+    video.addEventListener("seeked", finish, { once: true });
+    setTimeout(finish, 900);
+  });
+}
+
+async function primeVideoFrame() {
+  if (hasPrimedVideo) return;
+  hasPrimedVideo = true;
+
+  try {
+    await waitForVideoMetadata();
+    video.muted = true;
+    video.playsInline = true;
+
+    // iOS Safari often needs an explicit decode pass before it paints a
+    // script-controlled video frame. Keep the visible resting frame at 0.
+    const playPromise = video.play();
+    if (playPromise) {
+      await playPromise.catch(() => {});
+    }
+    video.pause();
+
+    await seekToFrame(0);
+    await waitForVideoReady();
+    setVideoFrame(0);
+    finishLoading();
+  } catch {
+    showVideoFallback();
   }
+}
+
+async function seekToFrame(frame) {
+  await waitForVideoMetadata();
 
   const targetTime = frameToTime(frame);
   video.pause();
@@ -358,7 +429,7 @@ async function showSlide(stopIndex) {
 }
 
 async function goToStop(nextStop, { jump = false, force = false } = {}) {
-  if (isTransitioning || nextStop < 0 || nextStop >= STOP_FRAMES.length) return;
+  if (nextStop < 0 || nextStop >= STOP_FRAMES.length) return;
   if (nextStop === currentStop && !force) return;
 
   isTransitioning = true;
@@ -381,6 +452,46 @@ async function goToStop(nextStop, { jump = false, force = false } = {}) {
 
   isTransitioning = false;
   document.body.classList.remove("is-switching");
+
+  flushPendingNavigation();
+}
+
+function requestStop(nextStop, options = {}) {
+  if (isTransitioning) {
+    pendingAbsoluteNavigation = { nextStop, options };
+    pendingStepDelta = 0;
+    return;
+  }
+  goToStop(nextStop, options);
+}
+
+function requestStep(direction, options = {}) {
+  if (isTransitioning) {
+    pendingStepDelta = Math.max(-STOP_FRAMES.length, Math.min(STOP_FRAMES.length, pendingStepDelta + direction));
+    return;
+  }
+  goToStop(currentStop + direction, options);
+}
+
+function flushPendingNavigation() {
+  if (isTransitioning) return;
+
+  if (pendingAbsoluteNavigation) {
+    const pending = pendingAbsoluteNavigation;
+    pendingAbsoluteNavigation = null;
+    requestStop(pending.nextStop, pending.options);
+    return;
+  }
+
+  if (pendingStepDelta === 0) return;
+  const direction = Math.sign(pendingStepDelta);
+  const nextStop = currentStop + direction;
+  if (nextStop < 0 || nextStop >= STOP_FRAMES.length) {
+    pendingStepDelta = 0;
+    return;
+  }
+  pendingStepDelta -= direction;
+  requestStep(direction, direction < 0 ? { jump: true } : {});
 }
 
 async function playIntroFromLogo(event) {
@@ -472,7 +583,7 @@ function toggleChapterMenu() {
 function jumpToMenuStep(step) {
   closeChapterMenu();
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
-  goToStop(step, { jump: true, force: true });
+  requestStop(step, { jump: true, force: true });
 }
 
 function atHeroTop() {
@@ -489,9 +600,9 @@ function onWheel(event) {
   event.preventDefault();
 
   if (movingDown) {
-    goToStop(currentStop + 1);
+    requestStep(1);
   } else {
-    goToStop(currentStop - 1, { jump: true });
+    requestStep(-1, { jump: true });
   }
 }
 
@@ -499,23 +610,45 @@ function onKeyDown(event) {
   if (!atHeroTop()) return;
   if (["ArrowDown", "PageDown", " "].includes(event.key)) {
     event.preventDefault();
-    goToStop(currentStop + 1);
+    requestStep(1);
   }
   if (["ArrowUp", "PageUp"].includes(event.key)) {
     event.preventDefault();
-    goToStop(currentStop - 1, { jump: true });
+    requestStep(-1, { jump: true });
   }
 }
 
 function onTouchStart(event) {
+  isTouchingHero = atHeroTop();
   touchStartY = event.touches[0].clientY;
+  touchLastY = touchStartY;
+  touchHandled = false;
 }
 
-function onTouchEnd(event) {
-  if (!atHeroTop()) return;
-  const distance = touchStartY - event.changedTouches[0].clientY;
-  if (Math.abs(distance) < 35) return;
-  goToStop(currentStop + (distance > 0 ? 1 : -1), { jump: distance < 0 });
+function shouldCaptureTouch(distance) {
+  if (!isTouchingHero || !atHeroTop()) return false;
+  const movingDown = distance > 0;
+  return !(currentStop === STOP_FRAMES.length - 1 && movingDown);
+}
+
+function onTouchMove(event) {
+  if (!event.touches.length) return;
+  const currentY = event.touches[0].clientY;
+  const distance = touchStartY - currentY;
+  const instantDelta = touchLastY - currentY;
+  touchLastY = currentY;
+
+  if (!shouldCaptureTouch(distance || instantDelta)) return;
+  event.preventDefault();
+
+  if (touchHandled || Math.abs(distance) < 42) return;
+  touchHandled = true;
+  requestStep(distance > 0 ? 1 : -1, { jump: distance < 0 });
+}
+
+function onTouchEnd() {
+  isTouchingHero = false;
+  touchHandled = false;
 }
 
 function updateLoading(target) {
@@ -533,6 +666,7 @@ function updateLoading(target) {
 function testVideoPreload() {
   if (!videoSource || !videoSourceUrl) return;
   ++playbackToken;
+  hasPrimedVideo = false;
   loadProgress = 0;
   loading.classList.remove("is-finished");
   updateLoading(0);
@@ -540,6 +674,7 @@ function testVideoPreload() {
   video.pause();
   videoSource.src = `${videoSourceUrl}?preloadTest=${Date.now()}`;
   video.load();
+  primeVideoFrame();
 }
 
 function finishLoading() {
@@ -570,14 +705,16 @@ video.addEventListener("progress", () => {
 video.addEventListener("loadedmetadata", () => {
   init();
   updateLoading(35);
+  primeVideoFrame();
 });
 
-video.addEventListener("canplay", finishLoading);
+video.addEventListener("loadeddata", () => updateLoading(70));
+video.addEventListener("canplay", primeVideoFrame);
 video.addEventListener("error", showVideoFallback);
 preloadMeter?.addEventListener("click", testVideoPreload);
 
 stepButtons.forEach((button) => {
-  button.addEventListener("click", () => goToStop(Number(button.dataset.step), { jump: true, force: true }));
+  button.addEventListener("click", () => requestStop(Number(button.dataset.step), { jump: true, force: true }));
 });
 
 homeLink?.addEventListener("click", playIntroFromLogo);
@@ -606,8 +743,13 @@ window.addEventListener("wheel", onWheel, { passive: false });
 window.addEventListener("scroll", updateHeaderState, { passive: true });
 window.addEventListener("keydown", onKeyDown);
 hero.addEventListener("touchstart", onTouchStart, { passive: true });
+hero.addEventListener("touchmove", onTouchMove, { passive: false });
 hero.addEventListener("touchend", onTouchEnd, { passive: true });
+hero.addEventListener("touchcancel", onTouchEnd, { passive: true });
 updateHeaderState();
+
+video.load();
+primeVideoFrame();
 
 setTimeout(() => {
   if (!loading.classList.contains("is-finished") && video.readyState >= 1) {
